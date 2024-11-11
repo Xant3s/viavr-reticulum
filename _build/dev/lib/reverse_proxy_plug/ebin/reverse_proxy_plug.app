@@ -1,0 +1,13 @@
+{application,reverse_proxy_plug,
+             [{applications,[kernel,stdlib,elixir,logger,plug,cowboy]},
+              {description,"reverse_proxy_plug"},
+              {modules,['Elixir.ReverseProxyPlug',
+                        'Elixir.ReverseProxyPlug.HTTPClient',
+                        'Elixir.ReverseProxyPlug.HTTPClient.Adapters.HTTPoison',
+                        'Elixir.ReverseProxyPlug.HTTPClient.AsyncResponse',
+                        'Elixir.ReverseProxyPlug.HTTPClient.Error',
+                        'Elixir.ReverseProxyPlug.HTTPClient.MaybeRedirect',
+                        'Elixir.ReverseProxyPlug.HTTPClient.Request',
+                        'Elixir.ReverseProxyPlug.HTTPClient.Response']},
+              {registered,[]},
+              {vsn,"2.3.0"}]}.
