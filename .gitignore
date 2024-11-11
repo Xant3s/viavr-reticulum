@@ -3,13 +3,13 @@
 #db/
 #deps/
 #tmp/
-*.ez
+#*.ez
 
 # Generated on crash by the VM
-erl_crash.dump
+#erl_crash.dump
 
 # Generated on crash by NPM
-npm-debug.log
+#npm-debug.log
 
 # Static artifacts
 #assets/node_modules/
@@ -32,10 +32,10 @@ npm-debug.log
 # /config/*.secret.exs
 
 #.env
-results/
+#results/
 
-elixir_sense
-log
+#elixir_sense
+#log
 
 # Storage
 #/storage/
