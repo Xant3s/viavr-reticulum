@@ -43,7 +43,8 @@
 #VS Code
 .vscode
 
-#Nested git repos
-deps/download/.git/
-deps/stream_data/.git/
-deps/stream_data/.github/
+#Dependencys
+deps/
+priv/
+_build/
+Dependencys/
