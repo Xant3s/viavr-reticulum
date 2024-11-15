@@ -134,7 +134,7 @@ config :ret, Ret.MediaResolver,
   imgur_mashape_api_key: nil,
   imgur_client_id: nil,
   youtube_api_key: nil,
-  sketchfab_api_key: "353bf625aaec49119d77919aecb94cb9",
+  sketchfab_api_key: "d10355e9fd47411095cbb762519a6f12",
   ytdl_host: nil,
   photomnemonic_endpoint: "https://uvnsm9nzhe.execute-api.us-west-1.amazonaws.com/public"
 
