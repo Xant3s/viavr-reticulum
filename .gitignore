@@ -38,7 +38,7 @@
 #log
 
 # Storage
-#/storage/
+storage/
 
 #VS Code
 .vscode

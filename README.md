@@ -88,7 +88,59 @@ Then start the server:
 mix phx.server
 ```
 
+---
+### Explanation
+
+[Reticulum](https://github.com/Hubs-Foundation/reticulum) is, at its core, a web server written in [Elixir](https://elixir-lang.org) and built using the [Phoenix Framework](https://www.phoenixframework.org). It was developed by Mozilla to enable their Hubs ecosystem. Reticulum facilitates communication between various systems within Hubs and provides essential services for the ecosystem. For the VIA-VR project, the most relevant functionality is the model-loading and caching system from the [Sketchfab 3D Web Library](https://sketchfab.com/feed), which is integrated into the [Spoke Scene Editor](https://github.com/Hubs-Foundation/Spoke) used in VIAVR.
+
+---
+#### Is Reticulum still in active development?
+
+No, at least not by Mozilla, since they [deprecated their Hubs ecosystem](https://support.mozilla.org/en-US/kb/end-support-mozilla-hubs). Although Mozilla transferred control of the codebase to the [community](https://hubsfoundation.org), it should be noted that the Hubs Foundation has not significantly revised or updated the system as of November 2024. Therefore, the Reticulum codebase has some limitations:
+
+- **Aging core codebase:**
+    - The codebase is around five years old and relies on outdated Elixir packages and environments (Elixir 1.14, OTP 23.4).
+- **Designed primarily for Linux-like environments:**
+    - For example, the system uses Bash scripts for tasks such as checking available disk space, making it challenging to run on non-Linux platforms. Thats the reason why cygwin is nessecary on windows platforms to run reticulum.
+    - This is also why we rely on precompiled folders created on Linux, as compiling the system on Windows is notably difficult.
+
+---
+#### Things to Note When Compiling Reticulum
+
+- **Do not use Windows to compile**: Use a Linux environment, such as [Ubuntu](https://ubuntu.com/download).
+- **Use a version management tool**: Tools like [asdf](https://asdf-vm.com/guide/getting-started.html) or a script to fetch the correct versions of Elixir/Erlang OTP (like the one used to run Reticulum on Windows) are highly recommended. Reticulum will not compile if incorrect versions of Elixir/Erlang OTP are installed.
+- **Set the correct environment variable**: Ensure you are using `$MIX_ENV = dev`; otherwise, Reticulum may try to compile in the "prod" environment, which requires valid SSL certificates.
+    - After compilation, the `_build` and `deps` folders will contain the compiled packages.
+    - Note: The Reticulum package (`ret`) gets recompiled whenever a configuration file changes, but this should not cause any issues.
+
+---
+
+#### How to Configure Reticulum for VIA VR
+
+- **Main configuration file**: Reticulum's primary configuration file is `config/dev.exs`. Key settings include:
+    - **`sketchfab_api_key`**: Location of the Sketchfab API.
+    - **Host and proxy settings**:
+        - The `host` and `cors_proxy_host` variables are set to `"localhost"` by us. If Reticulum needs to run on an external system, these values must be updated to the appropriate IP address or DNS entry.
+    - **Listening ports**:
+        - Reticulum mainly listens on port `4000`. Adjust these settings as needed.
+    - **HTTPS in development**:
+        - Even in the development environment, Reticulum enforces HTTPS. However, it will accept self-signed certificates without issues. The configuration file specifies where Reticulum looks for these certificate files. This is why the `priv` folder is included in the dependency package.
+---
+#### Reticulum's Main Functionality for VIA VR
+
+- **Dependency on Sketchfab Model Loading/Caching**:  
+    A significant concern with Reticulum in the context of VIA VR is its reliance on the Sketchfab model loading and caching functionality for Spoke.
+    - There is a risk that this implementation may cease to work in the future (e.g., if Sketchfab changes its API).
+    - Therefore, it could be prudent to document an entry point for how Reticulum achieves this functionality to potentially reverse-engineer or adapt it if necessary.
+- **Understanding the Sketchfab Model Retrieval Process**:  
+    When Spoke sends a request to Reticulum to retrieve a Sketchfab model, this request is handled by a function named `sketchfab_search`, located in the `lib/ret/media_search.ex` file.
+    - This function is part of the `Ret.MediaSearch` module, which is managed by the `Api.V1.MediaSearchController`.
+    - It is generally advised to search for the term "sketchfab" in Reticulum's codebase to identify other relevant code entries related to this functionality.
+- **Thumbnail Retrieval with Imgproxy**:  
+    Reticulum outsources the thumbnail retrieval for Sketchfab models to another service described in the codebase as `imgproxy`.
+    - In this context, `imgproxy` (or the "thumbnail server" when used exclusively for Sketchfab) is implemented via [VIAVR-Nearspark](https://gitlab2.informatik.uni-wuerzburg.de/GE/Dev/ViaVR/editor/viavr-nearspark).
+    - The function responsible for handling these requests to the image proxy is named `imgproxy_proxy`, which can be found in `lib/ret_web/controllers/page_controller.ex`.
+
+---
 ### Troubleshooting
 
-
-### Explanation
