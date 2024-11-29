@@ -35,7 +35,7 @@ $postgresInstaller = ".\pgres.exe"
 
 Start-Process -FilePath $postgresInstaller -ArgumentList `
 "--superpassword `"postgres`" --mode unattended --unattendedmodeui minimal --datadir `"C:\Program Files\PostgreSQL\16\data`" --serverport 5432 "`
--Wait -Verb RunAs
+-Wait #-Verb RunAs
 
 $postgresRoot = "C:\Program Files\PostgreSQL\16"
 # Verify PostgreSQL installation

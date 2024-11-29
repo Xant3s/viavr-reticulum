@@ -10,6 +10,40 @@ $installs_dir = "$env:USERPROFILE\.elixir-install\installs"
 $env:PATH = "$env:USERPROFILE\.elixir-install\installs\otp\23.3.4.20\bin;$env:PATH"
 $env:PATH = "$env:USERPROFILE\.elixir-install\installs\elixir\1.14.3-otp-23\bin;$env:PATH"
 
+#Check for Executionpolicy
+# Function to check if the script is running as Administrator
+function Check-Admin 
+{
+    return ([bool](New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
+}
+# Function to relaunch the script as Administrator (if needed)
+function Relaunch-AsAdmin 
+{
+    Write-Host "This action requires administrative privileges. Relaunching as Administrator..."
+    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$($MyInvocation.MyCommand.Path)`"" -Verb RunAs
+    exit # Exit the current script to let the elevated instance handle the task
+}
+$currentPolicy = Get-ExecutionPolicy
+# Check if the execution policy is not "Unrestricted" or "RemoteSigned"
+if($currentPolicy -ne "RemoteSigned" -and $currentPolicy -ne "Unrestricted") 
+{
+    Write-Host "Current execution policy is $currentPolicy. Restarting as admin to change..." -ForegroundColor Red 
+
+    # Check if we have admin privileges
+    if (-not (Check-Admin)) 
+    {
+        Relaunch-AsAdmin # Relaunch with admin privileges if needed
+    }
+
+    # Change the execution policy (this runs after elevation if needed)
+    Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Force
+    Write-Host "Execution policy successfully changed..."
+}
+else
+{
+    Write-Host "$currentPolicy is the current ExecutionPolicy." -ForegroundColor Green
+}
+
 
 # Function to check if a folder exists
 function Check-FolderExists 
@@ -124,7 +158,7 @@ else
     }
     else
     {
-        Write-Host "Couldnt install Postgres correctly. Exiting..." --ForegroundColor Red
+        Write-Host "Couldnt install Postgres correctly. Exiting..." -ForegroundColor Red
         Exit 0
     }
    
@@ -175,11 +209,11 @@ foreach ($folder in $foldersToCheck)
     $fullPath = Join-Path -Path $destination -ChildPath $folder
     if (Test-Path $fullPath) 
     {
-        Write-Host "Folder '$folder' exists in 'root'." -ForegroundColor Green
+        Write-Host "Folder '$folder' exists in 'viavr-reticulum\'." -ForegroundColor Green
     }
     else
     {
-        Write-Host "Folder '$folder' dosent exist in 'root'." -ForegroundColor Red
+        Write-Host "Folder '$folder' dosent exist in 'viavr-reticulum\'." -ForegroundColor Red
         $UnpackDeps = $true     
     }
 }
@@ -196,11 +230,11 @@ if($UnpackDeps)
         $fullPath = Join-Path -Path $destination -ChildPath $folder
         if (Test-Path $fullPath) 
         {
-            Write-Host "Folder '$folder' exists in 'root'." -ForegroundColor Green
+            Write-Host "Folder '$folder' exists in 'viavr-reticulum\'." -ForegroundColor Green
         }
         else
         {
-            Write-Host "Folder '$folder' dosent exist in 'root'." -ForegroundColor Red
+            Write-Host "Folder '$folder' dosent exist in 'viavr-reticulum\'." -ForegroundColor Red
             $UnpackDeps = $true;      
         }
     }

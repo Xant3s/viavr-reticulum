@@ -10,9 +10,8 @@ foreach ($folder in $foldersToCheck)
     $fullPath = Join-Path -Path $destination -ChildPath $folder
     if (Test-Path $fullPath) 
     {
-        Write-Host "Folder '$folder' already exists in '$destination'. Exiting script." -ForegroundColor Yellow
-        Exit 0
-        return
+        Write-Host "WARNING: Folder '$folder' already exists in 'viavr-reticulum\'. The Script will delete this Folder." -ForegroundColor Yellow
+        Remove-Item -Path $destination\$folder -Recurse -Force
     }
 }
 
@@ -38,7 +37,7 @@ if (Test-Path $source) {
     Write-Host "Source path $source does not exist."
 }
 
-Write-Output "Dependencys in place. Deleting old Dependency Folder"
+Write-Output "Dependencys in place. Deleting old unpacked Dependency Folder"
 
 Remove-Item -Path $source -Recurse -Force
 
