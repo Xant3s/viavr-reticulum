@@ -28,7 +28,7 @@ Write-Output "Download successfull."
 
 # Step: Install PostgreSQL
 Write-Output "Installing PostgreSQL... "
-Write-Output "A Pop up for admin rights will come shortly."
+Write-Output "A Pop up will come shortly."
 Write-Output "After that the installation will take a while."
 
 $postgresInstaller = ".\pgres.exe"
