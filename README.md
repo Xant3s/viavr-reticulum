@@ -177,5 +177,14 @@ No, at least not by Mozilla, since they [deprecated their Hubs ecosystem](https:
     - The function responsible for handling these requests to the image proxy is named `imgproxy_proxy`, which can be found in `lib/ret_web/controllers/page_controller.ex`.
 
 ---
+
+### Uninstalling Reticulum Dependencies
+
+- To uninstall the Reticulum dependencies, primarily `Cygwin`, `PostgreSQL`, and Elixir, you can execute the `UninstallAll.ps1` script located under `scripts\Windows\`.
+    - Note: The script may throw an error related to `Cygwin` but will proceed with the uninstallation regardless. This occurs because it checks if any processes relying on Cygwin are active and attempts to terminate them. If it cannot, it throws an error but continues.
+    - Only `PostgreSQL` has a proper uninstaller that can be called. For `Cygwin` and `Elixir`, the script simply removes the corresponding folders.
+
+
+---
 ### Troubleshooting
 
