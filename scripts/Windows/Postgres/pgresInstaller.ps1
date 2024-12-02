@@ -18,6 +18,7 @@ else
 $postgresURL = "https://get.enterprisedb.com/postgresql/postgresql-16.6-1-windows-x64.exe"
 try
 {
+    Write-Host "Starting Postgres installer download. This will take a while." -ForegroundColor Yellow
     Invoke-WebRequest -Uri $postgresURL -OutFile ".\pgres.exe" -UseBasicParsing
 }catch
 {
@@ -28,8 +29,9 @@ Write-Output "Download successfull."
 
 # Step: Install PostgreSQL
 Write-Output "Installing PostgreSQL... "
-Write-Output "A Pop up will come shortly."
-Write-Output "After that the installation will take a while."
+Write-Output "A Pop up will come shortly that must be agreed to in time therefore a pause." -ForegroundColor Yellow
+Pause
+Write-Output "The postgres Installation will also take a while to complete."
 
 $postgresInstaller = ".\pgres.exe"
 
