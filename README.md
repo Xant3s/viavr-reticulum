@@ -12,10 +12,7 @@ In the root folder of Reticulum, execute either `run_check_install.ps1` if you o
 
 ##### The `CheckInstallation` Script
 
-- After setting the necessary PATH variables again, it checks the current `ExecutionPolicy`.
-    - This policy might prevent certain PowerShell actions necessary for the installation. If the script detects a policy other than `RemoteSigned` or `Unrestricted`, it restarts itself with administrator rights to set the policy accordingly.
-        - **Note:** This is the only time the script should require administrator rights.
-- Next, it checks if the Cygwin folder exists at `C:\cygwin64`.
+- After setting the necessary PATH variables again, it checks if the Cygwin folder exists at `C:\cygwin64`.
     - **If the folder does not exist**, the script executes `scripts/Windows/Cygwin/cygwinInstaller.ps1`, which downloads the Cygwin installer and tries to install only the necessary package under the specified location.
     - **If the folder exists**, the script also verifies if the `df` command is available in the current shell environment. Reticulum relies on the `df` command to function properly, which is why Cygwin needs to be installed.
 - Next, it checks if the PostgreSQL folder exists at `C:\Program Files\PostgreSQL\16\bin`.

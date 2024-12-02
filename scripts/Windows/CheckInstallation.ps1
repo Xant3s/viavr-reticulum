@@ -10,7 +10,10 @@ $installs_dir = "$env:USERPROFILE\.elixir-install\installs"
 $env:PATH = "$env:USERPROFILE\.elixir-install\installs\otp\23.3.4.20\bin;$env:PATH"
 $env:PATH = "$env:USERPROFILE\.elixir-install\installs\elixir\1.14.3-otp-23\bin;$env:PATH"
 
-#Check for Executionpolicy
+
+<# 
+!Isnt Required anymore (probably) 02.12.2024
+#Check for Executionpolicy 
 # Function to check if the script is running as Administrator
 function Check-Admin 
 {
@@ -42,7 +45,8 @@ if($currentPolicy -ne "RemoteSigned" -and $currentPolicy -ne "Unrestricted")
 else
 {
     Write-Host "$currentPolicy is the current ExecutionPolicy." -ForegroundColor Green
-}
+} 
+#>
 
 
 # Function to check if a folder exists
