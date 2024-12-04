@@ -1,7 +1,7 @@
 # Get the current directory
 $currentPath = (Get-Location).Path
 
-# Check if the current path does not end with "Cygwin"
+# Check if the current path does not end with "Postgres"
 if (-not ($currentPath -like "*\Postgres")) 
 {
     # Change to the Cygwin directory
@@ -29,7 +29,7 @@ Write-Output "Download successfull."
 
 # Step: Install PostgreSQL
 Write-Output "Installing PostgreSQL... "
-Write-Output "A Pop up will come shortly that must be agreed to in time therefore a pause." -ForegroundColor Yellow
+Write-Host "A Pop up will come shortly that must be agreed to in time therefore a pause." -ForegroundColor Yellow
 Pause
 Write-Output "The postgres Installation will also take a while to complete."
 
