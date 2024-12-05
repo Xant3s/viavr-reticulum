@@ -48,3 +48,9 @@ deps/
 priv/
 _build/
 Dependencys/
+
+/install.bat
+/scripts/Windows/install.bat
+/scripts/Windows/Cygwin/cygwinInstall.exe
+/scripts/Windows/Cygwin/cygwin_packages
+/scripts/Windows/Postgres/pgres.exe

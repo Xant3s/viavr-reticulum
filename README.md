@@ -1,11 +1,43 @@
 ## Reticulum server for local VIA VR (Windows)
 
+### Installation Guide
+
+In the root folder of Reticulum, execute either `run_check_install.ps1` if you only want to install the dependencies without starting Reticulum, or `run_Windows_Reticulum.ps1` if you also want to start Reticulum afterward.
+
+#### What Does the Installation/Check Script Do?
+
+- First, it sets all necessary PATH variables for Reticulum to work. Afterward, it executes `scripts/Windows/CheckInstallation.ps1` and waits for the script to conclude with an exit code of either `0` or `1`. To determine the exit code, it checks the `$LASTEXITCODE` variable in PowerShell.
+    - **If the `CheckInstallation` script is successful (Exit code `1`)**, it proceeds to start Reticulum by running `mix ecto.create` (which sets up the PostgreSQL database, if not already done) and `mix phx.server` (which starts Reticulum).
+    - **If the script is unsuccessful (Exit code `0`)**, it simply exits.
+
+##### The `CheckInstallation` Script
+
+- After setting the necessary PATH variables again, it checks if the Cygwin folder exists at `C:\cygwin64`.
+    - **If the folder does not exist**, the script executes `scripts/Windows/Cygwin/cygwinInstaller.ps1`, which downloads the Cygwin installer and tries to install only the necessary package under the specified location.
+    - **If the folder exists**, the script also verifies if the `df` command is available in the current shell environment. Reticulum relies on the `df` command to function properly, which is why Cygwin needs to be installed.
+- Next, it checks if the PostgreSQL folder exists at `C:\Program Files\PostgreSQL\16\bin`.
+    - Similar to the Cygwin check, if the folder does not exist, it executes `scripts/Windows/Postgres/pgresInstaller.ps1`, which downloads the installer and attempts to install PostgreSQL.
+    - If the folder exists, the script checks whether the PostgreSQL port `5432` is available on `localhost`. This step ensures compatibility, as Reticulum relies on this port.
+- If both the Cygwin and PostgreSQL checks are successful, the script verifies if `elixir --version` is available in the current PowerShell environment.
+    - If this check fails, it attempts to install Elixir. The script automates the process outlined in the **"Elixir & Erlang"** section of the **"Installation Guide (Without Script)"**.
+- Finally, the script checks if the folders `_build`, `priv`, or `deps` exist in the Reticulum root folder.
+    - If it does not find all of these folders, it deletes any that are present, unpacks the `Dependencies.zip` file, and moves the unpacked `_build`, `priv`, and `deps` folders to the root directory.
+
+#### Notes on the Installation/Check Script:
+
+- Due to limitations on the testing machines, it is currently untested whether the `ExecutionPolicy` test feature works as intended.
+- The script uses `cygwin.mirror.constant.com` to install the Cygwin package. If this mirror becomes unavailable, the script will not be able to install Cygwin.
+- It installs PostgreSQL version `16`. If any other working PostgreSQL installations are present, the script cannot recognize them.
+    - Additionally, the PostgreSQL installer sets `--superpassword "postgres"`, which is required for Reticulum to function. This feature has not been tested.
+- It is currently unknown whether the script can reliably execute without requiring administrator rights.
+
+### Installation guide (without Script)
+---
 ### Requirements
 - [Cygwin](https://www.cygwin.com)
 - [Postgres](https://www.postgresql.org/download/windows/)
 - Exlixir + Erlang 
 ---
-### Installation guide
 -  Cygwin 
 	- Download from [Cygwin](https://www.cygwin.com).
 	- The "Core Utils Package" is required for Reticulum to work.
@@ -140,6 +172,15 @@ No, at least not by Mozilla, since they [deprecated their Hubs ecosystem](https:
     Reticulum outsources the thumbnail retrieval for Sketchfab models to another service described in the codebase as `imgproxy`.
     - In this context, `imgproxy` (or the "thumbnail server" when used exclusively for Sketchfab) is implemented via [VIAVR-Nearspark](https://gitlab2.informatik.uni-wuerzburg.de/GE/Dev/ViaVR/editor/viavr-nearspark).
     - The function responsible for handling these requests to the image proxy is named `imgproxy_proxy`, which can be found in `lib/ret_web/controllers/page_controller.ex`.
+
+---
+
+### Uninstalling Reticulum Dependencies
+
+- To uninstall the Reticulum dependencies, primarily `Cygwin`, `PostgreSQL`, and Elixir, you can execute the `UninstallAll.ps1` script located under `scripts\Windows\`.
+    - Note: The script may throw an error related to `Cygwin` but will proceed with the uninstallation regardless. This occurs because it checks if any processes relying on Cygwin are active and attempts to terminate them. If it cannot, it throws an error but continues.
+    - Only `PostgreSQL` has a proper uninstaller that can be called. For `Cygwin` and `Elixir`, the script simply removes the corresponding folders.
+
 
 ---
 ### Troubleshooting
