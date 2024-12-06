@@ -14,6 +14,8 @@ if($LASTEXITCODE -eq 1)
 {
     cd .. 
     cd ..
+    Write-Host "Trying to create postgres database required for Reticulum..." -ForegroundColor Yellow 
+    mix ecto.create
     Write-Host "Checks successfull. Reticulum should be able to start now" -ForegroundColor Green
 }
 else
