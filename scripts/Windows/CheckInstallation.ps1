@@ -196,8 +196,8 @@ else
         Write-Host "Couldnt Install Elixir/OTP correctly. Exiting..." --ForegroundColor Red
         Exit 0
     }
-    Write-Host "Installing the package manger for elixir called hex ... " -ForegroundColor Cyan
-    mix local hex --force
+    Write-Host "Installing the package manager for elixir called hex ... " -ForegroundColor Cyan
+    mix local.hex --force
     Write-Host "Elixir/Erlang installation complete." -ForegroundColor Green 
 }
 
