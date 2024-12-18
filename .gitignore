@@ -4,7 +4,6 @@
 #deps/
 #tmp/
 #*.ez
-storage/dev/
 
 # Generated on crash by the VM
 #erl_crash.dump
