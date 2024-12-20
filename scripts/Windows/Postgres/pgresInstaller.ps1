@@ -16,16 +16,25 @@ else
 
 # Step: Downloading Postgres
 $postgresURL = "https://get.enterprisedb.com/postgresql/postgresql-16.6-1-windows-x64.exe"
-try
+$postgresInstaller = "pgres.exe"
+if (-not (Test-Path $postgresInstaller))
 {
-    Write-Host "Starting Postgres installer download. This will take a while." -ForegroundColor Yellow
-    Invoke-WebRequest -Uri $postgresURL -OutFile ".\pgres.exe" -UseBasicParsing
-}catch
-{
-    Write-Output "Failed to Download Postgres. Aborting..."
-    return
+    try
+    {
+        Write-Host "Starting Postgres installer download. This will take a while." -ForegroundColor Yellow
+        Start-BitsTransfer -Source $postgresURL -Destination $postgresInstaller
+    }catch
+    {
+        Write-Output "Failed to Download Postgres. Aborting..."
+        return
+    }
+    Write-Output "Download successfull."
 }
-Write-Output "Download successfull."
+else
+{
+    Write-Host "$postgresInstaller already downloaded" -ForegroundColor Cyan
+}
+
 
 # Step: Install PostgreSQL
 Write-Output "Installing PostgreSQL... "
