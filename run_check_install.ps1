@@ -10,7 +10,7 @@ $env:MIX_ENV = "dev"
 cd scripts\Windows
 Write-Host "Starting checks for Reticulum" -ForegroundColor Yellow
 &"$PWD\CheckInstallation.ps1"
-if($LASTEXITCODE -eq 1)
+if($LASTEXITCODE -eq 0)
 {
     cd .. 
     cd ..
