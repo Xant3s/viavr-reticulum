@@ -129,13 +129,13 @@ else
         else
         {
             Write-Host "The nessecary commands from Cygwin are not functioning correctly despite Cygwin beeing installed. Exiting..." --ForegroundColor Red
-            Exit 0
+            Exit 1
         }
     }
     else
     {
         Write-Host "Couldnt install cygwin correctly. Exiting..." --ForegroundColor Red
-        Exit 0
+        Exit 2
     }
    
 }
@@ -157,13 +157,13 @@ else
         else
         {
             Write-Host "The Postgres port:5432 isnt open on this machine despite Postgres beeing installed. Exiting..." --ForegroundColor Red
-            Exit 0
+            Exit 3
         }
     }
     else
     {
         Write-Host "Couldnt install Postgres correctly. Exiting..." -ForegroundColor Red
-        Exit 0
+        Exit 4
     }
    
 }
@@ -194,7 +194,7 @@ else
     else
     {
         Write-Host "Couldnt Install Elixir/OTP correctly. Exiting..." --ForegroundColor Red
-        Exit 0
+        Exit 5
     }
     Write-Host "Installing the package manager for elixir called hex ... " -ForegroundColor Cyan
     mix local.hex --force
@@ -249,8 +249,8 @@ if($UnpackDeps)
     if($UnpackDeps)
     {
         Write-Host "Something went wrong unpacking the dependecys. Exiting script..." -ForegroundColor Red
-        Exit 0
+        Exit 6
     }
 }
 
-Exit 1
+Exit 0
