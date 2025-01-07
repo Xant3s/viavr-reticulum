@@ -31,6 +31,7 @@ Write-Output "Installing Cygwin..."
 
 $cygwinRoot = "C:\cygwin64"
 $cygwinSetup = ".\cygwinInstall.exe"
+$localPackageDir = (Resolve-Path -LiteralPath ".\cygwin_packages").Path
 
 
 Start-Process -FilePath $cygwinSetup -ArgumentList @(
@@ -42,7 +43,7 @@ Start-Process -FilePath $cygwinSetup -ArgumentList @(
     "--root", "`"$cygwinRoot`"",
     "--no-admin",
     #"--local-install", uncomment if local package should be used
-    "--local-package-dir", "$PWD\cygwin_packages", 
+    "--local-package-dir", "`"$localPackageDir`"",
     "--site", "http://cygwin.mirror.constant.com",
     "--packages", "coreutils"
 ) -Wait -NoNewWindow
