@@ -38,8 +38,8 @@ else
 
 # Step: Install PostgreSQL
 Write-Output "Installing PostgreSQL... "
-Write-Host "A Pop up will come shortly that must be agreed to in time therefore a pause." -ForegroundColor Yellow
-Pause
+#Write-Host "A Pop up will come shortly that must be agreed to in time therefore a pause." -ForegroundColor Yellow
+#Pause
 Write-Output "The postgres Installation will also take a while to complete."
 
 $postgresInstaller = ".\pgres.exe"
