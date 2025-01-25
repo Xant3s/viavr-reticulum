@@ -1,3 +1,46 @@
+function Download-File {
+    param (
+        [string]$url,
+        [string]$destination
+    )
+
+    Write-Host "Attempting to download from: $url"
+
+    # Try using BitsTransfer
+    try {
+        Write-Host "Using BitsTransfer..."
+        $transferJob = Start-BitsTransfer -Source $url -Destination $destination -Asynchronous
+        Wait-BitsTransfer -BitsJob $transferJob
+        Write-Host "Download completed using BitsTransfer." -ForegroundColor Green
+        return
+    } catch {
+        Write-Host "BitsTransfer failed: $_" -ForegroundColor Red
+    }
+
+    # Try using WebClient if BitsTransfer fails
+    try {
+        Write-Host "Using WebClient..."
+        $webClient = New-Object System.Net.WebClient
+        $webClient.DownloadFile($url, $destination)
+        Write-Host "Download completed using WebClient." -ForegroundColor Green
+        return
+    } catch {
+        Write-Host "WebClient failed: $_" -ForegroundColor Red
+    }
+
+    # Finally, try using Invoke-WebRequest if both above methods fail
+    try {
+        Write-Host "Using Invoke-WebRequest..."
+        Invoke-WebRequest -Uri $url -OutFile $destination
+        Write-Host "Download completed using Invoke-WebRequest." -ForegroundColor Green
+        return
+    } catch {
+        Write-Host "Invoke-WebRequest failed: $_" -ForegroundColor Red
+        Write-Host "All download methods failed." -ForegroundColor Red
+    }
+}
+
+
 # Get the current directory
 $currentPath = (Get-Location).Path
 
@@ -21,8 +64,8 @@ if (-not (Test-Path $postgresInstaller))
 {
     try
     {
-        Write-Host "Starting Postgres installer download. This will take a while." -ForegroundColor Yellow
-        Start-BitsTransfer -Source $postgresURL -Destination $postgresInstaller
+        Write-Host "Starting Postgres installer download. This will take a while."
+        Download-File -url $postgresURL -destination $postgresInstaller
     }catch
     {
         Write-Output "Failed to Download Postgres. Aborting..."
@@ -32,7 +75,7 @@ if (-not (Test-Path $postgresInstaller))
 }
 else
 {
-    Write-Host "$postgresInstaller already downloaded" -ForegroundColor Cyan
+    Write-Host "$postgresInstaller already downloaded" -ForegroundColor Green
 }
 
 
