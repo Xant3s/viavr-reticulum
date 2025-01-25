@@ -10,13 +10,13 @@ $env:MIX_ARCHIVES = "$UserHome\.mix\archives"
 
 #Start Checks
 cd scripts\Windows
-Write-Host "Starting checks for Reticulum" -ForegroundColor Yellow
+Write-Host "Starting checks for Reticulum"
 &"$PWD\CheckInstallation.ps1"
 if($LASTEXITCODE -eq 0)
 {
     cd .. 
     cd ..
-    Write-Host "Trying to create postgres database required for Reticulum..." -ForegroundColor Yellow
+    Write-Host "Trying to create postgres database required for Reticulum..."
     mix ecto.create
     Write-Host "Checks successfull. Reticulum should be able to start now" -ForegroundColor Green
 }
