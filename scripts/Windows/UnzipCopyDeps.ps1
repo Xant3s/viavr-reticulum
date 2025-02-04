@@ -1,3 +1,33 @@
+function Extract-Zip {
+    param (
+        [string]$zipPath,
+        [string]$destination
+    )
+
+    Write-Log "Attempting to extract using tar..."
+    try {
+        tar -xf $zipPath -C $destination
+        Write-Log "Extraction completed using tar." -ForegroundColor Green
+    } catch {
+        Write-Log "tar extraction failed, falling back to Expand-Archive..." -ForegroundColor Yellow
+
+        # Ensure destination directory exists
+        if (!(Test-Path $destination)) {
+            New-Item -ItemType Directory -Path $destination -Force | Out-Null
+        }
+
+        try {
+            Expand-Archive -Path $zipPath -DestinationPath $destination -Force
+            Write-Log "Extraction completed using Expand-Archive." -ForegroundColor Green
+        } catch {
+            Write-Log "Expand-Archive also failed: $_" -ForegroundColor Red
+            exit 1
+        }
+    }
+}
+
+
+
 cd ..
 cd ..
 # Check if any of the specified folders exist
@@ -17,7 +47,7 @@ foreach ($folder in $foldersToCheck)
 
 
 Write-Output "Unpacking Dependencys"
-Expand-Archive -Path ".\Dependencys.zip" -DestinationPath ".\"
+Extract-Zip -zipPath ".\Dependencys.zip" -destination ".\"
 Write-Output "Dependencys Unpacked. Moving..."
 
 #Check if the source exists and contains directories
