@@ -17,8 +17,15 @@ if($LASTEXITCODE -eq 0)
     cd .. 
     cd ..
     Write-Host "Trying to create postgres database required for Reticulum..."
-    mix ecto.create
-    Write-Host "Checks successfull. Reticulum should be able to start now" -ForegroundColor Green
+    mix ecto.create   # Also succeeds if the database already exists
+    if($LASTEXITCODE -eq 0)
+    {
+        Write-Host "Checks successfull. Reticulum should be able to start now" -ForegroundColor Green
+    }
+    else
+    {
+        Write-Host "Couldnt create the database required for Reticulum. Please look at the Output." -ForegroundColor Red
+    }
 }
 else
 {

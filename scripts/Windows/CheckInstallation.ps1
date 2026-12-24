@@ -196,29 +196,29 @@ else
         Write-Host "Couldnt Install Elixir/OTP correctly. Exiting..." --ForegroundColor Red
         Exit 5
     }
-    
-    Write-Host "Installing the package manager for elixir called hex ... " -ForegroundColor Cyan
 
-    # Dynamically resolve the user's home directory
-    $UserHome = $env:USERPROFILE
-
-    # Set MIX_HOME and MIX_ARCHIVES explicitly
-    $env:MIX_HOME = "$UserHome\.mix"
-    $env:MIX_ARCHIVES = "$UserHome\.mix\archives"
-
-    # Ensure the directories exist
-    if (-not (Test-Path -Path $env:MIX_HOME)) {
-        New-Item -ItemType Directory -Path $env:MIX_HOME -Force
-    }
-    if (-not (Test-Path -Path $env:MIX_ARCHIVES)) {
-        New-Item -ItemType Directory -Path $env:MIX_ARCHIVES -Force
-    }
-
-    # Install Hex
-    mix local.hex --force
-    
     Write-Host "Elixir/Erlang installation complete." -ForegroundColor Green 
 }
+
+Write-Host "Installing the package manager for elixir called hex ... " -ForegroundColor Cyan
+
+# Dynamically resolve the user's home directory
+$UserHome = $env:USERPROFILE
+
+# Set MIX_HOME and MIX_ARCHIVES explicitly
+$env:MIX_HOME = "$UserHome\.mix"
+$env:MIX_ARCHIVES = "$UserHome\.mix\archives"
+
+# Ensure the directories exist
+if (-not (Test-Path -Path $env:MIX_HOME)) {
+    New-Item -ItemType Directory -Path $env:MIX_HOME -Force
+}
+if (-not (Test-Path -Path $env:MIX_ARCHIVES)) {
+    New-Item -ItemType Directory -Path $env:MIX_ARCHIVES -Force
+}
+
+# Install Hex. 2.5.4 is the newest version that works with OTP 23.
+mix local.hex 2.5.4 --force
 
 
 #Now Checking if the Dependency Folders Exist
